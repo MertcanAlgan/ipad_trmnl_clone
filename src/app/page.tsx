@@ -3,6 +3,8 @@ import { config } from "@/lib/config";
 import { getWeather } from "@/lib/weather";
 import { getNextMatches } from "@/lib/football";
 import { getGitHub } from "@/lib/github";
+import { getHomeReading } from "@/lib/home";
+import { HomeTemp } from "@/components/HomeTemp";
 import { Clock } from "@/components/Clock";
 import { Week } from "@/components/Week";
 import { WeatherCard } from "@/components/WeatherCard";
@@ -23,7 +25,7 @@ export default async function Page() {
 
   return (
     <div className="wrap">
-      <Clock />
+      <Clock><HomeTemp data={getHomeReading()} /></Clock>
       <div className="grid">
         <Week />
         <div className="right">

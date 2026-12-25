@@ -37,6 +37,7 @@ On the iPad, open `http://<mac-ip>:3000` on the same network, or deploy the proj
 | `WEATHER_CITY` / `WEATHER_DISTRICT` | `Ankara` / `Çankaya` | MGM station |
 | `WEATHER_LAT` / `WEATHER_LON` | `39.93` / `32.86` | Location for the Open-Meteo fallback |
 | `TEAM_ID` / `TEAM_NAME` | `432` / `Galatasaray` | ESPN team id |
+| `HOME_TOKEN` | — | Optional. Secret for `POST /api/home`, which receives room temperature and humidity |
 | `REFRESH_SECONDS` | `300` | How often the iPad reloads the data |
 
 ## Notes
@@ -44,6 +45,7 @@ On the iPad, open `http://<mac-ip>:3000` on the same network, or deploy the proj
 - **GitHub:** For contributions to private repositories to count, turn on *Contribution settings → Private contributions* on your GitHub profile. Repository names stay hidden; only the counts are shown.
 - **Fixtures:** ESPN covers Süper Lig and European matches. Add matches it doesn't list (such as the Süper Kupa) to `data/fixtures.json` by hand. If ESPN can't be reached, the confirmed fixtures saved in `data/league-fixtures.json` are shown instead.
 - **Weather:** Uses MGM's unofficial endpoints. The top-right corner of the card shows which source is in use.
+- **Room temperature:** A HomePod mini has a temperature and humidity sensor. A Shortcut can send it with `POST /api/home`, the header `Authorization: Bearer <HOME_TOKEN>` and the JSON `{"temp": "22,5 °C", "humidity": "%45"}`. The panel shows the last reading for up to 12 hours; a restart clears it.
 - **Caching:** Weather is cached for 30 min, fixtures for 1 h, GitHub for 15 min. Run `rm -rf .next/cache` to refresh immediately.
 
 ## Setting up the iPad

@@ -45,6 +45,11 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 .day { font-size: clamp(28px, 3.8vw, 44px); font-weight: 800; line-height: 1.02; margin: 0; }
 .sub { font-size: 15px; color: var(--mid); margin-top: 4px; }
 .time { font-size: clamp(44px, 6.2vw, 72px); font-weight: 700; line-height: .9; letter-spacing: -.03em; }
+.hr { display: flex; align-items: flex-end; gap: 28px; }
+.home { display: flex; align-items: center; gap: 10px; }
+.home .num { font-size: 40px; font-weight: 700; line-height: 1; }
+.home b, .home span { display: block; font-size: 13px; line-height: 1.3; }
+.home span { color: var(--mid); font-size: 12px; }
 
 .grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 12px; flex: 1; }
 .right { display: flex; flex-direction: column; gap: 12px; }

@@ -5,7 +5,7 @@ import { DAYS, MONTHS } from "@/lib/date";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-export function Clock() {
+export function Clock({ children }: { children?: React.ReactNode }) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function Clock() {
     return (
       <header>
         <div><h1 className="day">&nbsp;</h1><div className="sub">&nbsp;</div></div>
-        <div className="num time">--:--</div>
+        <div className="hr">{children}<div className="num time">--:--</div></div>
       </header>
     );
   }
@@ -33,7 +33,10 @@ export function Clock() {
         <h1 className="day">{now.getDate()} {MONTHS[now.getMonth()]} {DAYS[now.getDay()]}</h1>
         <div className="sub">{week}. hafta · yılın {dayOfYear}. günü</div>
       </div>
-      <div className="num time">{two(now.getHours())}:{two(now.getMinutes())}</div>
+      <div className="hr">
+        {children}
+        <div className="num time">{two(now.getHours())}:{two(now.getMinutes())}</div>
+      </div>
     </header>
   );
 }
