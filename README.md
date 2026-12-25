@@ -1,67 +1,67 @@
 # iPad TRMNL Clone
 
-Eski bir iPad'i [TRMNL](https://trmnl.com) tarzı, e-ink görünümlü bir ev paneline çeviren Next.js uygulaması.
+A Next.js app that turns an old iPad into a [TRMNL](https://trmnl.com)-style, e-ink looking home dashboard.
 
-TRMNL, belirli aralıklarla sunucudan ekran çeken bir e-ink dashboard cihazı. Bu proje aynı fikri ek donanım, lisans ya da firmware olmadan uyguluyor: iPad tam ekran bir web sayfası açıyor, sunucu verileri topluyor ve sayfa birkaç dakikada bir kendini yeniliyor. Görünüm de e-ink'i taklit ediyor: kâğıt rengi zemin, siyah mürekkep ve ara tonlar için noktalı (dithered) doku.
+TRMNL is an e-ink dashboard device that pulls a new screen from a server at regular intervals. This project brings the same idea to an iPad without extra hardware, a license or custom firmware: the iPad opens a full-screen web page, the server gathers the data, and the page refreshes itself every few minutes. The look mimics e-ink too: a paper-coloured background, black ink and dithered dot patterns for greys.
 
-## Panelde neler var
+## What's on the panel
 
-Her şey tek sayfada ve kaydırmadan tek ekrana sığıyor.
+Everything lives on a single page and fits on one screen without scrolling.
 
-| Bölüm | İçerik | Kaynak |
+| Section | Content | Source |
 |---|---|---|
-| Saat ve tarih | Canlı saat, gün, haftanın numarası, yılın kaçıncı günü | Cihaz saati |
-| Bu hafta | Pazartesi–Pazar, bugün vurgulu, geçen günler soluk | Cihaz saati |
-| Hava durumu | Anlık durum ve 7 günlük tahmin, ikonlar ve sıcaklık aralığı çubukları | MGM, ulaşılamazsa Open-Meteo |
-| Galatasaray | Sıradaki iki maç: rakip, gün, tarih, saat, stat, kaç gün kaldığı | ESPN fikstürü + `data/fixtures.json` |
-| GitHub | Son 1 yılın katkı haritası, toplam katkı, mevcut ve en uzun seri, son aktiviteler | GitHub profil grafiği / GraphQL |
+| Clock & date | Live clock, day, week number, day of the year | Device clock |
+| This week | Monday–Sunday, today highlighted, past days dimmed | Device clock |
+| Weather | Current conditions and a 7-day forecast with icons and temperature range bars | MGM (Turkish State Meteorological Service), Open-Meteo as fallback |
+| Galatasaray | Next two matches: opponent, day, date, kick-off time, venue, days to go | ESPN fixtures + `data/fixtures.json` |
+| GitHub | Contribution heatmap for the last year, total contributions, current and longest streak, recent activity | GitHub profile graph / GraphQL |
 
-Bir kaynağa ulaşılamazsa sadece o bölüm "alınamadı" mesajı gösterir, panelin geri kalanı çalışmaya devam eder.
+If a source can't be reached, only that section shows an "unavailable" message; the rest of the panel keeps working.
 
-## Kurulum
+## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # gerekirse değerleri düzenle
+cp .env.example .env.local   # edit values if needed
 npm run dev                  # http://localhost:3000
 ```
 
-iPad'de aynı ağdan `http://<mac-ip>:3000` adresini aç ya da projeyi Vercel'e deploy et.
+On the iPad, open `http://<mac-ip>:3000` on the same network, or deploy the project to Vercel.
 
-### Ortam değişkenleri
+### Environment variables
 
-| Değişken | Varsayılan | Açıklama |
+| Variable | Default | Description |
 |---|---|---|
-| `GITHUB_USERNAME` | `MertcanAlgan` | Katkı haritası ve aktiviteler için |
-| `GITHUB_TOKEN` | — | İsteğe bağlı. Varsa katkılar GraphQL'den alınır |
-| `WEATHER_CITY` / `WEATHER_DISTRICT` | `Ankara` / `Çankaya` | MGM istasyonu |
-| `WEATHER_LAT` / `WEATHER_LON` | `39.93` / `32.86` | Open-Meteo yedeği için konum |
-| `TEAM_ID` / `TEAM_NAME` | `432` / `Galatasaray` | ESPN takım kimliği |
-| `REFRESH_SECONDS` | `300` | iPad'in verileri yenileme aralığı |
+| `GITHUB_USERNAME` | `MertcanAlgan` | Used for the heatmap and recent activity |
+| `GITHUB_TOKEN` | — | Optional. When set, contributions come from the GraphQL API |
+| `WEATHER_CITY` / `WEATHER_DISTRICT` | `Ankara` / `Çankaya` | MGM station |
+| `WEATHER_LAT` / `WEATHER_LON` | `39.93` / `32.86` | Location for the Open-Meteo fallback |
+| `TEAM_ID` / `TEAM_NAME` | `432` / `Galatasaray` | ESPN team id |
+| `REFRESH_SECONDS` | `300` | How often the iPad reloads the data |
 
-## Notlar
+## Notes
 
-- **GitHub:** Private repolardaki katkıların sayılması için GitHub profilinde *Contribution settings → Private contributions* açık olmalı. Repo isimleri görünmez, sadece sayılar gelir.
-- **Fikstür:** ESPN Süper Lig ve Avrupa maçlarını veriyor. Süper Kupa gibi listede olmayan maçları `data/fixtures.json` dosyasına elle ekle.
-- **Hava durumu:** MGM'nin resmi olmayan uç noktaları kullanılıyor. Kartın sağ üstünde hangi kaynağın kullanıldığı yazar.
-- **Önbellek:** Hava durumu 30 dk, fikstür 1 sa, GitHub 15 dk önbellekte tutulur. Hemen yenilemek için `rm -rf .next/cache`.
+- **GitHub:** For contributions to private repositories to count, turn on *Contribution settings → Private contributions* on your GitHub profile. Repository names stay hidden; only the counts are shown.
+- **Fixtures:** ESPN covers Süper Lig and European matches. Add matches it doesn't list (such as the Süper Kupa) to `data/fixtures.json` by hand.
+- **Weather:** Uses MGM's unofficial endpoints. The top-right corner of the card shows which source is in use.
+- **Caching:** Weather is cached for 30 min, fixtures for 1 h, GitHub for 15 min. Run `rm -rf .next/cache` to refresh immediately.
 
-## iPad kurulumu
+## Setting up the iPad
 
-1. Safari'de aç → Paylaş → **Ana Ekrana Ekle**. Uygulama tam ekran açılır.
-2. Ayarlar → Ekran ve Parlaklık → Otomatik Kilit → **Asla**.
-3. Erişilebilirlik → **Guided Access** ile uygulamaya kilitle.
-4. Panel sürekli açık kalacağı için iPad'i şarjda tut. Mümkünse akıllı prizle günde birkaç saat şarjı kes.
+1. Open the page in Safari → Share → **Add to Home Screen**. It then launches full screen.
+2. Settings → Display & Brightness → Auto-Lock → **Never**.
+3. Accessibility → **Guided Access** to lock the iPad to the app.
+4. Since the panel stays on all the time, keep the iPad plugged in. If you can, use a smart plug to cut charging for a few hours a day.
 
-## Teknoloji
+## Tech
 
-Next.js 16 (App Router, server components) · React 19 · TypeScript. Veritabanı ve harici paket yok; veriler sunucuda çekilip `fetch` önbelleğiyle tutuluyor.
+Next.js 16 (App Router, server components) · React 19 · TypeScript. No database and no extra packages; data is fetched on the server and kept in the `fetch` cache.
 
 ```
 src/
-  app/          sayfa, layout, manifest, stiller
+  app/          page, layout, manifest, styles
   components/   Clock, Week, WeatherCard, MatchesCard, GitHubCard, AutoRefresh
-  lib/          weather (MGM + Open-Meteo), football (ESPN), github, tarih yardımcıları
+  lib/          weather (MGM + Open-Meteo), football (ESPN), github, date helpers
 data/
-  fixtures.json elle eklenen maçlar
+  fixtures.json manually added matches
 ```
