@@ -1,4 +1,5 @@
 import { config } from "./config";
+import { parts } from "./date";
 
 export type WeatherIcon = "sun" | "part" | "cloud" | "rain" | "snow" | "storm" | "fog";
 
@@ -67,7 +68,7 @@ async function getOpenMeteo(): Promise<Weather> {
 
 /* ---------- MGM (Meteoroloji Genel Müdürlüğü) ----------
  * Unofficial endpoints behind mgm.gov.tr. They need an mgm.gov.tr Origin header.
- * Gives current conditions and a 5-day forecast; days 6–7 are filled from Open-Meteo.
+ * Gives current conditions, today and 5 more days; the 7th day is filled from Open-Meteo.
  */
 const MGM = "https://servis.mgm.gov.tr/web";
 const mgmHeaders = { Origin: "https://www.mgm.gov.tr", Referer: "https://www.mgm.gov.tr/", "User-Agent": "Mozilla/5.0 (ipad-panel)" };
@@ -83,8 +84,9 @@ function mgmIcon(code = ""): WeatherIcon {
   const c = code.toUpperCase();
   if (c === "A") return "sun";
   if (c === "AB" || c === "PB") return "part";
-  if (c === "CB") return "cloud";
-  if (["SIS", "PUS", "DMN", "TOZ"].includes(c)) return "fog";
+  if (c === "SCK") return "sun"; // hot
+  if (["CB", "SGK", "R", "GKR", "KKR"].includes(c)) return "cloud"; // overcast, cold, windy
+  if (["SIS", "PUS", "DMN", "TOZ", "KF"].includes(c)) return "fog";
   if (c.includes("GSY") || c === "KGY" || c === "MSY") return "storm";
   if (c.includes("K") && c !== "KY" && c !== "KSY") return "snow"; // K, HKY, KKY (sleet → snow icon), YKY...
   return "rain"; // Y, HY, KY, SY, HSY, KSY, ...
@@ -107,11 +109,12 @@ async function getMgm(fallbackDays: WeatherDay[]): Promise<Weather> {
   if (!son || !gun) throw new Error("MGM: veri yok");
 
   const days: WeatherDay[] = [];
-  for (let i = 1; i <= 5; i++) {
+  const today = parts(new Date()).key;
+  for (let i = 0; i <= 5; i++) { // Gun0 is today, Gun1 tomorrow
     const date = String(gun[`tarihGun${i}`] ?? "").slice(0, 10);
     const max = Number(gun[`enYuksekGun${i}`]);
     const min = Number(gun[`enDusukGun${i}`]);
-    if (!date || Number.isNaN(max) || Number.isNaN(min)) continue;
+    if (!date || date < today || !(max > -100) || !(min > -100)) continue; // MGM writes -9999 for "no data"
     days.push({ date, icon: mgmIcon(String(gun[`hadiseGun${i}`] ?? "")), max: Math.round(max), min: Math.round(min) });
   }
   if (!days.length) throw new Error("MGM: tahmin yok");
@@ -133,7 +136,7 @@ async function getMgm(fallbackDays: WeatherDay[]): Promise<Weather> {
   };
 }
 
-/** MGM first (official Turkish forecast), Open-Meteo as fallback and for days 6–7. */
+/** MGM first (official Turkish forecast), Open-Meteo as fallback and for the 7th day. */
 export async function getWeather(): Promise<Weather> {
   const open = await getOpenMeteo().catch((e) => {
     console.error(e);

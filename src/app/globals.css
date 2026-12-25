@@ -55,7 +55,7 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 .wd { flex: 1; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 12px; border-bottom: 1px solid var(--soft); min-height: 44px; }
 .wd:last-child { border-bottom: 0; }
 .wd .num { font-size: 30px; font-weight: 800; line-height: 1; }
-.wd .n { font-family: "Inter Tight"; font-weight: 700; font-size: 18px; line-height: 1.15; }
+.wd .n { font-family: "Inter Tight", Inter, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.15; }
 .wd .p { font-size: 13px; color: var(--mid); }
 .wd.today { background: var(--ink); color: var(--bg); border-radius: 8px; border: 0; }
 .wd.today .p { color: inherit; opacity: .75; }
@@ -64,16 +64,16 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 /* weather */
 .wx { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 5fr); gap: 14px; align-items: stretch; }
 .now-w { display: flex; flex-direction: column; justify-content: center; border-right: 2px solid var(--ink); padding-right: 14px; }
-.now-w .big { font-size: 50px; font-weight: 800; line-height: .95; font-family: "Inter Tight"; }
+.now-w .big { font-size: 50px; font-weight: 800; line-height: .95; font-family: "Inter Tight", Inter, sans-serif; }
 .now-w svg { width: 46px; height: 46px; }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .dw { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 4px 0; border-radius: 8px; }
 .dw.today { outline: 2px solid var(--ink); }
-.dw b { font-family: "Inter Tight"; font-size: 14px; }
+.dw b { font-family: "Inter Tight", Inter, sans-serif; font-size: 14px; }
 .dw svg { width: 30px; height: 30px; }
 .rng { position: relative; width: 10px; height: 46px; border: 1.5px solid var(--ink); border-radius: 5px; overflow: hidden; }
 .rng i { position: absolute; left: 0; right: 0; border-radius: 3px; background: var(--ink); }
-.hl { font-family: "Inter Tight"; font-weight: 700; font-size: 14px; line-height: 1.1; }
+.hl { font-family: "Inter Tight", Inter, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.1; }
 .hl small { display: block; font-weight: 500; color: var(--mid); }
 @media (max-width: 560px) { .wx { grid-template-columns: minmax(0, 1fr); } .now-w { border-right: 0; border-bottom: 2px solid var(--ink); padding: 0 0 10px; } }
 
@@ -84,11 +84,11 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 .m .top.d4 { color: var(--bg); }
 .m .top.d1 span { background: var(--bg); padding: 0 4px; border-radius: 3px; }
 .m .body { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; }
-.m .vs { font-family: "Inter Tight"; font-weight: 800; font-size: 19px; line-height: 1.1; }
+.m .vs { font-family: "Inter Tight", Inter, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.1; }
 .m .vs span { color: var(--mid); font-weight: 600; font-size: 14px; }
 .m .when { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .m .when .num { font-size: 28px; font-weight: 800; line-height: 1; }
-.m .when b { font-family: "Inter Tight"; font-size: 16px; }
+.m .when b { font-family: "Inter Tight", Inter, sans-serif; font-size: 16px; }
 .m .cd { font-size: 13px; color: var(--mid); }
 @media (max-width: 560px) { .gs { grid-template-columns: minmax(0, 1fr); } }
 
@@ -110,3 +110,53 @@ header { display: flex; justify-content: space-between; align-items: flex-end; g
 
 .months { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); font-size: 11px; color: var(--mid); margin-bottom: 4px; }
 .months span { white-space: nowrap; overflow: visible; }
+
+/* 9.7" iPad in landscape: 1024 × 768, or about 1024 × 690 with Safari's bars */
+@media (min-width: 821px) and (max-height: 800px) {
+  .wrap { padding: 10px 14px; gap: 9px; }
+  header { padding-bottom: 7px; border-bottom-width: 2px; }
+  .day { font-size: 32px; }
+  .sub { font-size: 13px; margin-top: 2px; }
+  .time { font-size: 54px; }
+  .grid, .right { gap: 9px; }
+  .grid { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .box { padding: 8px 12px; gap: 7px; }
+  .bar { padding-bottom: 5px; border-bottom-width: 1.5px; }
+  .right > .box { flex: none; }
+
+  .wd { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; padding: 2px 8px; min-height: 0; }
+  .wd .num { font-size: 26px; }
+  .wd .n { font-size: 16px; }
+  .wd .p { font-size: 12px; }
+
+  .now-w .big { font-size: 38px; }
+  .now-w svg { width: 32px; height: 32px; }
+  .now-w .note { line-height: 1.25; }
+  .dw { gap: 2px; padding: 2px 0; }
+  .dw svg { width: 26px; height: 26px; }
+  .rng { height: 30px; }
+
+  .gs { gap: 9px; }
+  .m .top { padding: 4px 10px; }
+  .m .body { padding: 6px 10px 7px; gap: 3px; }
+  .m .vs { font-size: 17px; }
+  .m .when .num { font-size: 24px; }
+  .m .when b { font-size: 15px; }
+  .m .cd { font-size: 12px; }
+
+  /* the heatmap takes the full width, with the three figures in one row under it */
+  .gh { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .leg { display: none; }
+  .stats { flex-direction: row; justify-content: space-between; }
+  .stat { display: flex; align-items: baseline; gap: 6px; }
+  .stat .num { font-size: 20px; }
+  .months { margin-bottom: 2px; }
+  .cm { padding: 3px 0; font-size: 12px; }
+}
+/* with Safari's bars showing there is room for fewer recent events */
+@media (min-width: 821px) and (max-height: 735px) {
+  .cm:nth-child(n + 3) { display: none; }
+}
+@media (min-width: 821px) and (max-height: 675px) {
+  .cm:nth-child(n + 2) { display: none; }
+}

@@ -42,7 +42,7 @@ On the iPad, open `http://<mac-ip>:3000` on the same network, or deploy the proj
 ## Notes
 
 - **GitHub:** For contributions to private repositories to count, turn on *Contribution settings → Private contributions* on your GitHub profile. Repository names stay hidden; only the counts are shown.
-- **Fixtures:** ESPN covers Süper Lig and European matches. Add matches it doesn't list (such as the Süper Kupa) to `data/fixtures.json` by hand.
+- **Fixtures:** ESPN covers Süper Lig and European matches. Add matches it doesn't list (such as the Süper Kupa) to `data/fixtures.json` by hand. If ESPN can't be reached, the confirmed fixtures saved in `data/league-fixtures.json` are shown instead.
 - **Weather:** Uses MGM's unofficial endpoints. The top-right corner of the card shows which source is in use.
 - **Caching:** Weather is cached for 30 min, fixtures for 1 h, GitHub for 15 min. Run `rm -rf .next/cache` to refresh immediately.
 
@@ -63,5 +63,6 @@ src/
   components/   Clock, Week, WeatherCard, MatchesCard, GitHubCard, AutoRefresh
   lib/          weather (MGM + Open-Meteo), football (ESPN), github, date helpers
 data/
-  fixtures.json manually added matches
+  fixtures.json         manually added matches
+  league-fixtures.json  saved fixtures, used when ESPN is unreachable
 ```

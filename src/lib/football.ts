@@ -1,4 +1,5 @@
 import manual from "../../data/fixtures.json";
+import leagueFixtures from "../../data/league-fixtures.json";
 import { config } from "./config";
 
 export type Match = {
@@ -34,7 +35,10 @@ const COMPETITION_TR: Record<string, string> = {
 
 async function fromEspn(league: string): Promise<Match[]> {
   const url = `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/teams/${config.team.id}/schedule?fixture=true`;
-  const res = await fetch(url, { next: { revalidate: 3600 } });
+  const res = await fetch(url, {
+    headers: { "User-Agent": "Mozilla/5.0 (ipad-panel)", Accept: "application/json" },
+    next: { revalidate: 3600 },
+  });
   if (!res.ok) throw new Error(`ESPN ${league} ${res.status}`);
   const data = (await res.json()) as { events?: EspnEvent[] };
   return (data.events ?? []).flatMap((e) => {
@@ -50,14 +54,22 @@ async function fromEspn(league: string): Promise<Match[]> {
 
 const opponent = (m: Match) => (m.home === config.team.name ? m.away : m.home).toLocaleLowerCase("tr");
 
+// Saved copy of the confirmed fixtures, used only for a league ESPN doesn't answer for.
+const SAVED = config.team.id === "432" ? (leagueFixtures as Record<string, Match[]>) : {};
+
+async function leagueMatches(league: string): Promise<Match[]> {
+  try {
+    return await fromEspn(league);
+  } catch (e) {
+    console.error(e);
+    return SAVED[league] ?? [];
+  }
+}
+
 /** Next matches from ESPN plus data/fixtures.json, soonest first. */
 export async function getNextMatches(count = 2): Promise<Match[]> {
-  const results = await Promise.allSettled(LEAGUES.map(fromEspn));
-  const espn = results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
-  const all = [...(manual as ManualFixture[]), ...espn];
-  if (!espn.length && results.every((r) => r.status === "rejected") && !manual.length) {
-    throw new Error("Fikstür alınamadı");
-  }
+  const league = (await Promise.all(LEAGUES.map(leagueMatches))).flat();
+  const all = [...(manual as ManualFixture[]), ...league];
 
   const now = Date.now() - 2 * 3600e3; // keep a match on screen while it's being played
   const seen = new Set<string>();
